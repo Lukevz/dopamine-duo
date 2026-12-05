@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate, getPublishedPosts } from '../lib/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <svg class="star star-float" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path fill="#F3ABCB" stroke="#000" stroke-width="4" stroke-linejoin="round" d="M50 5l12.4 31.6H96L68.2 56.2 79.2 90 50 70.8 20.8 90l11-33.8L4 36.6h33.6z"></path>
+      </svg>
+      <figure class="hero-photo">
+        <img
+          src="/claire-luke-beach.jpg"
+          alt="Claire and Luke on the beach"
+          width="960"
+          height="1441"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <svg class="star star-corner" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path fill="#F3ABCB" stroke="#000" stroke-width="4" stroke-linejoin="round" d="M50 5l12.4 31.6H96L68.2 56.2 79.2 90 50 70.8 20.8 90l11-33.8L4 36.6h33.6z"></path>
+        </svg>
+      </figure>
+      <h1>Hey! We are <span>Claire + Luke,</span></h1>
+      <p class="lead">a couple navigating and learning about our neurodivergent brains!</p>
+      <p class="share">Here, we will be sharing our ND experiences, how we manage it together as a couple, share resources that have helped us, and create some too!</p>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="story-grid">
+        <div>
+          <h2>Claire here!</h2>
+          <p>In 2025, I launched Dopamine Decor Co, an interior design company catered to ADHD living and strategic design. I learned a lot about my own brain (and the ADHD + audhd experience), but got frustrated that I had so much more to share than just interior design “hacks”.</p>
+          <p>While running DDC, friends and family started coming out of the woodwork, asking for my take on the nuance of the ND struggle other friends just wouldn’t understand.</p>
+          <p>June 2024, I released the ADHD Home Office Guide, created a meticulous and effective 8 week marketing campaign…and then had to table it all immediately to move unexpectedly. I lost all momentum for DDC.</p>
+          <img class="badge" src="/ddc-badge.png" alt="Dopamine Decor Co" width="320" height="320" />
+        </div>
+        <div class="luke">
+          <h3>And Luke</h3>
+          <p>While I was working on DDC, Luke was working for Big 4, as a UX Design System Manager – it’s okay if you don’t know what that is, just know he was phenomenal at it, because his literal hobby is note taking systems. Yes, you read that correctly. (Cue the autism joke)</p>
+          <p>Luke left Big 4 in October, now working for a tech startup and is learning more about his brain.</p>
+        </div>
+      </div>
+      <div class="thing">
+        <div>
+          <h3>But here’s the thing,</h3>
+          <p>as the DDC community grew, and we unpacked our complex traumas as a couple, (and as we simply continue to exist in the world) we’ve come to realize how unique our thought processes and lived experiences are.</p>
+          <p>We have lots of in depth conversations about our varied experiences across the tech, music, sustainability, design, and fitness industries, and thought that our discussions could also help a lot of you!</p>
+        </div>
+        <blockquote class="pull">
+          <p>While we all feel like our experiences are incredibly unique, at the end of the day, they aren’t and should be talked about more.</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="travel" id="travel">
+    <div class="wrap">
+      <h2>How we travel as stress free as possible</h2>
+      <div class="travel-grid">
+        <p class="big">Plan 1 event a day to leave space for transition and decompression, but also room for spontaneity if we have capacity</p>
+        <ul class="checks">
+          <li>Big bag of gf snacks on deck</li>
+          <li>Headphones</li>
+          <li>Stuffed animals for turbulence</li>
+          <li>Dress for comfort, not optimizing packing space</li>
+          <li>Extra chargers</li>
+          <li>Playlists and podcasts downloaded</li>
+          <li>Fanny packs + backpack always</li>
+          <li>Having my nails done + sensory bumper</li>
+          <li>stress gummies to help anxiety</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <div>
+          <h2>ADHD Home Office Playbook</h2>
+          <p>The ADHD Home Office Guide will be moved here.</p>
+          <p class="pill">Coming soon</p>
+        </div>
+        <div class="mock">
+          <img
+            src="/guide-mockup.webp"
+            alt="Covers and an open page of the ADHD Home Office Playbook"
+            width="1000"
+            height="785"
+          />
+        </div>
+      </div>
+      <h3>Take a walk with me.</h3>
+      <div class="pages">
+        <img
+          src="/sample-walk.webp"
+          alt="A page from the playbook titled Take a walk with me"
+          width="800"
+          height="1036"
+        />
+        <img
+          src="/sample-lets-walk.webp"
+          alt="A page from the playbook titled Let’s take a walk"
+          width="800"
+          height="1036"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="soon" id="soon">
+    <div class="wrap">
+      <h2>Coming soon</h2>
+      <div class="soon-row">
+        <p>When you’re overstimulated, but your partner needs to vent and you can’t do words</p>
+        <p>When one of you has the zoomies and needs to be “walked”</p>
+        <p>“Is it a neurodivergent experience, a living and learning in your 20s, or both?”</p>
+        <p>Why adhd made me a better cook</p>
+        <p>Making anything important that I’ll need to find/lose frequently a neon color so I can find it easily</p>
+        <p>How we budget and talk about money in a way that feels safe (and fun?)</p>
+        <p>Planning for trips and taking turns to share the load - play to each others strengths</p>
+        <p>Daily walks are a must</p>
+        <p>Daily chores, how to play to each others strengths, and where to compromise</p>
+        <p>I wish more people understood that being neurodivergent means you are going to misunderstood by almost everyone in your life at all times no matter how clearly you communicate. How miscommunication is a baseline understanding for neurodivergent people.</p>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="teaser" id="thoughts">
+      <div class="wrap">
+        <h2>Thoughts</h2>
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/thoughts/${post.id}`}>
+                <h3>{post.data.title}</h3>
+                <p class="post-meta">
+                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  {post.data.author ? <span> · {post.data.author}</span> : null}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="social" id="social">
+    <div class="wrap">
+      <h2>Come hang out with us</h2>
+      <div class="social-grid">
+        <div>
+          <h3>Claire</h3>
+          <ul>
+            <li>TikTok: <a href="https://www.tiktok.com/@clairesavs" target="_blank" rel="noopener noreferrer">@clairesavs</a></li>
+            <li>Instagram: <a href="https://www.instagram.com/coachclaireatl" target="_blank" rel="noopener noreferrer">@coachclaireatl</a></li>
+            <li>YouTube: <a href="https://www.youtube.com/@claire.savoie" target="_blank" rel="noopener noreferrer">@claire.savoie</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Luke</h3>
+          <ul>
+            <li>YouTube: <a href="https://www.youtube.com/@lukevanzylofficial" target="_blank" rel="noopener noreferrer">@lukevanzylofficial</a></li>
+            <li>Instagram: <a href="https://www.instagram.com/lukevanzyl/" target="_blank" rel="noopener noreferrer">@lukevanzyl</a></li>
+            <li>X: <a href="https://x.com/lukevz" target="_blank" rel="noopener noreferrer">@lukevz</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="glad wrap">That’s enough about us, but we are so glad you’re here🖤</p>
+</Base>
