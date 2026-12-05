@@ -1,0 +1,98 @@
+---
+import { SUBSCRIBE_URL } from '../config';
+---
+
+<div class="signup" id="sample-signup">
+  <h3 id="sample-heading">Get a free sample of the ADHD Home Office Playbook</h3>
+  <form action={SUBSCRIBE_URL} method="post" aria-labelledby="sample-heading">
+    <label for="sample-email">Email</label>
+    <input
+      id="sample-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      required
+    />
+    <div class="hp" aria-hidden="true">
+      <label for="sample-company">Company</label>
+      <input
+        id="sample-company"
+        name="company"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+        value=""
+      />
+    </div>
+    <input type="hidden" name="source" value="dopamine-duo-home" />
+    <button class="btn" type="submit">Send me the sample</button>
+    <p class="form-error" role="alert" hidden></p>
+  </form>
+</div>
+
+<script define:vars={{ subscribeUrl: SUBSCRIBE_URL }}>
+  const root = document.getElementById('sample-signup');
+  const form = root && root.querySelector('form');
+  if (form && !form.dataset.bound) {
+    form.dataset.bound = 'true';
+    const errorEl = form.querySelector('.form-error');
+    const button = form.querySelector('button');
+
+    const showError = (message) => {
+      if (!errorEl) return;
+      errorEl.hidden = false;
+      errorEl.textContent = message;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+
+      const data = new FormData(form);
+      const email = String(data.get('email') || '').trim();
+      const company = String(data.get('company') || '');
+      const source = String(data.get('source') || '');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showError('That email doesn’t look right. Check it and try again.');
+        return;
+      }
+
+      if (button) button.disabled = true;
+
+      try {
+        const response = await fetch(subscribeUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({ email, source, company }),
+        });
+        if (!response.ok) throw new Error('bad status');
+
+        const success = document.createElement('div');
+        success.setAttribute('role', 'status');
+        const message = document.createElement('p');
+        message.className = 'signup-ok';
+        message.textContent = 'You’re in. Your free sample is ready.';
+        const link = document.createElement('a');
+        link.className = 'btn';
+        link.href = '/free-sample.pdf';
+        link.textContent = 'Download the free sample';
+        success.append(message, link);
+        form.replaceWith(success);
+        window.setTimeout(() => {
+          window.location.assign('/free-sample');
+        }, 0);
+      } catch {
+        if (button) button.disabled = false;
+        showError('We couldn’t send that just now. Please try again in a minute.');
+      }
+    });
+  }
+</script>
