@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPublishedPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={`${post.data.title} · Dopamine Duo`}>
+  <article class="sheet">
+    <div class="wrap post">
+      <p><a class="back" href="/thoughts">Thoughts</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.author ? <span> · {post.data.author}</span> : null}
+      </p>
+      <div class="prose-card prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>

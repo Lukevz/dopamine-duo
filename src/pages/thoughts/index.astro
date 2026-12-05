@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<Base title="Thoughts · Dopamine Duo" description="Our first thoughts are coming soon.">
+  <section class="sheet">
+    <div class="wrap">
+      <h1>Thoughts</h1>
+      {posts.length === 0 ? (
+        <p class="empty">Our first thoughts are coming soon.</p>
+      ) : (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/thoughts/${post.id}`}>
+                <h2>{post.data.title}</h2>
+                <p class="post-meta">
+                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  {post.data.author ? <span> · {post.data.author}</span> : null}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
