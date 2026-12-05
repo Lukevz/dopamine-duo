@@ -18,3 +18,12 @@ Frontmatter:
 `src/content/posts/_example.md` is a draft that shows this format. A file whose name starts with `_` is ignored.
 
 Merging to main publishes it live. A post that is not a draft goes out with that deploy.
+
+## Sample signup and the paperback
+
+`src/config.ts` holds the two links the Playbook section uses.
+
+- `SUBSCRIBE_URL` is the full newsletter endpoint. It points at the Coach Claire production site, `https://coachclaireatl.vercel.app/api/dopamine-duo/subscribe` (the origin in that site’s own links). That path is Dopamine Duo’s list. Change this one constant if that domain moves.
+- `BUY_URL` is the paperback checkout link. Leave it as `""` while there is no checkout page. The Playbook section then keeps the “Coming soon” label. When `BUY_URL` is a URL, that label is replaced by a “Buy the paperback” button.
+
+`public/free-sample.pdf` is the 7-page free sample. The download buttons use `/free-sample.pdf`. To change the file, replace `public/free-sample.pdf` and keep that file name.

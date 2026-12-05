@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import SampleSignup from '../components/SampleSignup.astro';
+import { BUY_URL } from '../config';
 import { formatDate, getPublishedPosts } from '../lib/posts';
 
 const posts = (await getPublishedPosts()).slice(0, 3);
+const buyUrl = BUY_URL.trim();
 ---
 
 <Base>
@@ -85,7 +88,16 @@ const posts = (await getPublishedPosts()).slice(0, 3);
         <div>
           <h2>ADHD Home Office Playbook</h2>
           <p>The ADHD Home Office Guide will be moved here.</p>
-          <p class="pill">Coming soon</p>
+          {
+            buyUrl ? (
+              <a class="btn btn-buy" href={buyUrl}>
+                Buy the paperback
+              </a>
+            ) : (
+              <p class="pill">Coming soon</p>
+            )
+          }
+          <SampleSignup />
         </div>
         <div class="mock">
           <img
