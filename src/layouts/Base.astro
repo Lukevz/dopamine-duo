@@ -9,6 +9,7 @@ const {
 } = Astro.props;
 
 const path = Astro.url.pathname;
+const onResources = path === '/resources' || path.startsWith('/resources/');
 const onThoughts = path === '/thoughts' || path.startsWith('/thoughts/');
 ---
 
@@ -42,6 +43,7 @@ const onThoughts = path === '/thoughts' || path.startsWith('/thoughts/');
             <li><a href="/#story">Our story</a></li>
             <li><a href="/#guide">The guide</a></li>
             <li><a href="/#travel">Travel tips</a></li>
+            <li><a href="/resources" aria-current={onResources ? 'page' : undefined}>Resources</a></li>
             <li><a href="/thoughts" aria-current={onThoughts ? 'page' : undefined}>Thoughts</a></li>
           </ul>
         </nav>
