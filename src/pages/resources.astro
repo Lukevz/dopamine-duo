@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { communityResources } from '../data/resources';
+
+function formatHost(url: string) {
+  return new URL(url).hostname.replace(/^www\./, '');
+}
+---
+
+<Base
+  title="Community resources · Dopamine Duo"
+  description="Tools and research from the community for navigating work, communication, sleep, and everyday life."
+>
+  <section class="sheet">
+    <div class="wrap">
+      <h1>Community resources</h1>
+      <p class="sheet-intro">
+        Tools and research from the community for navigating work, communication, sleep, and everyday life.
+      </p>
+      {communityResources.length === 0 ? (
+        <p class="empty">Community resources are coming soon.</p>
+      ) : (
+        <ul class="resource-list">
+          {communityResources.map((resource) => (
+            <li class="resource-card">
+              <div class="resource-head">
+                <p
+                  class:list={[
+                    'resource-tag',
+                    resource.category === 'Research' && 'resource-tag-research',
+                  ]}
+                >
+                  {resource.category}
+                </p>
+                <h2>{resource.name}</h2>
+                {resource.meta ? <p class="resource-meta">{resource.meta}</p> : null}
+              </div>
+              <p class="resource-desc">{resource.description}</p>
+              <div class="resource-actions">
+                <a
+                  class="btn resource-link"
+                  href={resource.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {resource.cta ?? `Visit ${resource.name}`}
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                <span class="resource-host">{formatHost(resource.url)}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

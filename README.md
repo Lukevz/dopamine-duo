@@ -19,6 +19,10 @@ Frontmatter:
 
 Merging to main publishes it live. A post that is not a draft goes out with that deploy.
 
+## Adding a community resource
+
+Add an entry to `communityResources` in `src/data/resources.ts` with `name`, `url`, `category` (`'Community tool'` or `'Research'`), `description`, and optional `meta` and `cta` fields. Entries render on `/resources` (`src/pages/resources.astro`).
+
 ## Sample signup and the paperback
 
 `src/config.ts` holds the two links the Playbook section uses.
